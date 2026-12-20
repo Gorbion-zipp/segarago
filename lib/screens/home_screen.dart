@@ -280,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Tiket Fast Boat Sanur ke Nusa Penida',
+              'SegaraGo — Tiket Fast Boat Sanur ke Nusa Penida',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
@@ -518,7 +518,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Tiket Fast Boat Sanur ke Nusa Penida • NIM 2401020060',
+                'SegaraGo • Tiket Fast Boat Sanur ke Nusa Penida',
                 style: TextStyle(
                   fontSize: 12,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,

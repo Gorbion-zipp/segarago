@@ -1,4 +1,4 @@
-# Design System — Tiket Fast Boat Sanur ke Nusa Penida
+# Design System — SegaraGo (Tiket Fast Boat Sanur ke Nusa Penida)
 
 Dokumen ini disusun menggunakan panduan **ui-ux-pro-max** dan **design-system** dengan gaya *Minimalism & Swiss Style* (meniru arsitektur dan kerapian aplikasi **Targetin**) untuk stack **Flutter (Material 3)**.
 

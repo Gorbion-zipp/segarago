@@ -1,4 +1,4 @@
-# Tiket Fast Boat Sanur ke Nusa Penida
+# SegaraGo — Tiket Fast Boat Sanur ke Nusa Penida
 
 Aplikasi pemesanan tiket kapal cepat dengan kuota kursi terbatas.
 
@@ -8,19 +8,20 @@ Aplikasi pemesanan tiket kapal cepat dengan kuota kursi terbatas.
 - **Mata Kuliah**: Pemrograman Mobile (IF23P1903) — TI PAGI2 (Kelas B)
 
 ## Fitur Utama
-1. **Autentikasi & Verifikasi Identitas**: Login dan Daftar akun (`Domestik` dengan NIK 16 digit / `Asing` dengan Nomor Paspor), dilengkapi tombol login cepat akun demo.
-2. **CRUD Jadwal Kapal Cepat**: Tambah, lihat, ubah, dan hapus jadwal keberangkatan (`Sanur -> Nusa Penida` & `Nusa Penida -> Sanur`) beserta kapasitas & sisa kursi real-time.
+1. **Autentikasi & Verifikasi Identitas**: Login dan Daftar akun (`Domestik` dengan NIK 16 digit / `Asing` dengan Nomor Paspor), **Lanjutkan dengan Google** (mode demo offline-safe + lengkapi identitas + tautkan akun di Pengaturan), serta tombol login cepat akun demo & **Admin**.
+2. **Pemisahan Hak Akses User & Admin**: Admin mengelola CRUD Jadwal Kapal dan seluruh tiket penumpang; User hanya memesan, melihat e-ticket, dan membatalkan tiket miliknya sendiri.
 3. **Pemesanan & Kalkulasi Harga Real-Time**:
    - Dewasa: Domestik Rp200.000, Asing Rp300.000.
    - Anak (2–11 tahun): 50% dari tarif dewasa.
    - Pulang Pergi: Total sekali jalan × 2, diskon 10%.
    - Validasi otomatis: pemesanan ditolak jika sisa kursi tidak mencukupi.
-4. **E-Ticket & QR Code**: Kode booking unik (`FB-2026XXXX`) lengkap dengan QR Code (`qr_flutter`), ubah pemesanan, hapus riwayat, dan pembatalan tiket.
+4. **E-Ticket & QR Code**: Kode booking unik (`FB-2026XXXX`) bergaya boarding pass lengkap dengan QR Code (`qr_flutter`).
 5. **Pembatalan & Hitungan Refund**:
    - `>= 24 jam` sebelum berangkat: refund 75%
    - `6 jam <= selisih < 24 jam`: refund 50%
    - `< 6 jam`: refund 0%
    - Sisa kursi otomatis kembali ke jadwal terkait.
+6. **Tema Santorini Blue + Pengaturan & Splash Screen Animasi**: Pilihan *Mode Terang / Gelap / Ikuti Sistem* yang tersimpan lokal.
 
 ## Cara Menjalankan
 ```bash

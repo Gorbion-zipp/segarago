@@ -166,7 +166,7 @@ class _FastBoatSplashScreenState extends State<FastBoatSplashScreen>
                         child: const Column(
                           children: [
                             Text(
-                              'FastBoat Bali',
+                              'SegaraGo',
                               style: TextStyle(
                                 fontSize: 28,
                                 fontWeight: FontWeight.w800,
@@ -176,12 +176,12 @@ class _FastBoatSplashScreenState extends State<FastBoatSplashScreen>
                             ),
                             SizedBox(height: 6),
                             Text(
-                              'Sanur ↔ Nusa Penida',
+                              'Tiket Fast Boat Sanur ↔ Nusa Penida',
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w500,
                                 color: Colors.white70,
-                                letterSpacing: 0.4,
+                                letterSpacing: 0.3,
                               ),
                             ),
                           ],

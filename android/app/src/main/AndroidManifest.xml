@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="fastboat_sanur_penida"
+        android:label="SegaraGo"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -55,7 +55,7 @@ class _FastBoatAppState extends State<FastBoatApp> {
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {
           return MaterialApp(
-            title: 'Tiket Fast Boat Sanur ke Nusa Penida',
+            title: 'SegaraGo — Tiket Fast Boat Sanur ke Nusa Penida',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
