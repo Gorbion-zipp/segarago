@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/booking_model.dart';
 import '../providers/booking_provider.dart';
+import '../services/google_auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/google_sign_in_dialogs.dart';
 
@@ -34,25 +35,51 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   Future<void> _handleGoogleSignIn() async {
-    final account = await showGoogleAccountPickerDialog(context);
-    if (account == null || !mounted) return;
+    final googleResult = await GoogleAuthService.signIn();
+    if (!mounted) return;
+
+    if (googleResult.isCancelled) return;
+
+    String fullName;
+    String email;
+    if (googleResult.isSuccess && googleResult.email != null) {
+      fullName = googleResult.fullName ?? googleResult.email!.split('@').first;
+      email = googleResult.email!;
+    } else if (googleResult.isUnavailable) {
+      final account = await showGoogleAccountPickerDialog(
+        context,
+        subtitle: googleResult.message ??
+            'Mode Demo (Offline-Safe) karena Google OAuth belum tersedia di platform ini.',
+      );
+      if (account == null || !mounted) return;
+      fullName = account.fullName;
+      email = account.email;
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(googleResult.message ?? 'Login Google gagal.'),
+          backgroundColor: AppColors.danger,
+        ),
+      );
+      return;
+    }
 
     var result = await widget.provider.loginOrRegisterWithGoogle(
-      fullName: account.fullName,
-      googleEmail: account.email,
+      fullName: fullName,
+      googleEmail: email,
     );
 
     if (result.needsProfile && mounted) {
       final identity = await showCompleteIdentityDialog(
         context,
-        fullName: account.fullName,
-        email: account.email,
+        fullName: fullName,
+        email: email,
       );
       if (identity == null || !mounted) return;
 
       result = await widget.provider.loginOrRegisterWithGoogle(
-        fullName: account.fullName,
-        googleEmail: account.email,
+        fullName: fullName,
+        googleEmail: email,
         origin: identity.origin,
         identityNumber: identity.identityNumber,
       );

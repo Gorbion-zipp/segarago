@@ -4,12 +4,14 @@ import 'providers/booking_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
+import 'services/google_auth_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/fastboat_splash_screen.dart';
 import 'widgets/state_views.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await GoogleAuthService.ensureFirebaseInitialized();
   runApp(const FastBoatApp());
 }
 

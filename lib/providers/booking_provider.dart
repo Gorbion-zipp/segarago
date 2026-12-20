@@ -4,6 +4,7 @@ import '../models/booking_model.dart';
 import '../models/schedule_model.dart';
 import '../models/user_model.dart';
 import '../services/booking_calculator.dart';
+import '../services/google_auth_service.dart';
 import '../services/storage_service.dart';
 
 class AuthActionResult {
@@ -201,6 +202,7 @@ class BookingProvider extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    await GoogleAuthService.signOut();
     _currentUser = null;
     await _storageService.saveCurrentUserId(null);
     notifyListeners();

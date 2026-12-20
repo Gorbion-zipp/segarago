@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/booking_provider.dart';
 import '../providers/theme_provider.dart';
+import '../services/google_auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/google_sign_in_dialogs.dart';
 
@@ -48,15 +49,34 @@ class SettingsScreen extends StatelessWidget {
   }
 
   Future<void> _handleLinkGoogle(BuildContext context) async {
-    final account = await showGoogleAccountPickerDialog(
-      context,
-      title: 'Tautkan Akun Google',
-      subtitle:
-          'Pilih akun Google untuk ditautkan agar login berikutnya cukup 1 klik.',
-    );
-    if (account == null || !context.mounted) return;
+    final googleResult = await GoogleAuthService.signIn();
+    if (!context.mounted) return;
 
-    final result = await bookingProvider.linkGoogleAccount(account.email);
+    if (googleResult.isCancelled) return;
+
+    String email;
+    if (googleResult.isSuccess && googleResult.email != null) {
+      email = googleResult.email!;
+    } else if (googleResult.isUnavailable) {
+      final account = await showGoogleAccountPickerDialog(
+        context,
+        title: 'Tautkan Akun Google',
+        subtitle: googleResult.message ??
+            'Pilih akun Google untuk ditautkan agar login berikutnya cukup 1 klik.',
+      );
+      if (account == null || !context.mounted) return;
+      email = account.email;
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(googleResult.message ?? 'Gagal menautkan akun Google.'),
+          backgroundColor: AppColors.danger,
+        ),
+      );
+      return;
+    }
+
+    final result = await bookingProvider.linkGoogleAccount(email);
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
