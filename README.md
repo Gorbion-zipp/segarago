@@ -5,7 +5,7 @@ Aplikasi pemesanan tiket kapal cepat dengan kuota kursi terbatas.
 ## Identitas Mahasiswa
 - **Nama**: Si Ngurah Made Yoga Pradnya Putra
 - **NIM**: 2401020060
-- **Mata Kuliah**: Pemrograman Mobile (IF23P1903) — TI PAGI2 (Kelas B)
+- **Mata Kuliah**: Pemrograman Mobile — IF PAGI2 (Kelas B)
 
 ## Fitur Utama
 1. **Autentikasi & Verifikasi Identitas**: Login dan Daftar akun (`Domestik` dengan NIK 16 digit / `Asing` dengan Nomor Paspor), **Lanjutkan dengan Google** (mode demo offline-safe + lengkapi identitas + tautkan akun di Pengaturan), serta tombol login cepat akun demo & **Admin**.
